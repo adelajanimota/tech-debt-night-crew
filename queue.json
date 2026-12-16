@@ -1,0 +1,14 @@
+{
+  "items": [
+    {"id":"Q01","file":"src/pricing.js","hint":"var declarations in discountRate/totalWithTax can become const/let","status":"pending"},
+    {"id":"Q02","file":"src/pricing.js","hint":"loose equality tier == \"gold\"/\"silver\" can become ===","status":"pending"},
+    {"id":"Q03","file":"src/dates.js","hint":"unused variable unusedNote and var declarations","status":"pending"},
+    {"id":"Q04","file":"src/strings.js","hint":"repeated \"Hello, \" literal can become a constant","status":"pending"},
+    {"id":"Q05","file":"src/inventory.js","hint":"unused variable warehouse and var declarations","status":"pending"},
+    {"id":"Q06","file":"src/validate.js","hint":"loose equality role == can become ===","status":"pending"},
+    {"id":"Q07","file":"src/pricing.js","hint":"repeated \"NGN\" literal can become a constant","status":"pending"},
+    {"id":"Q08","file":"src/validate.js","hint":"var ok in isValidAge can become const","status":"pending"},
+    {"id":"Q09","file":"src/strings.js","hint":"isBlank: value == \"\" can become === but == null must stay (covers undefined)","status":"pending"},
+    {"id":"Q10","file":"src/inventory.js","hint":"var point in reorderPoint can become const","status":"pending"}
+  ]
+}

@@ -1,14 +1,16 @@
 #!/bin/bash
-# Fixer (Omega subagent command): reads Watcher handoff on stdin, hands the
-# fix to Tirion (Sonar coding agent) via run-tirion.sh. Tirion edits the
-# working copy; merge happens only after diff review + Sonar gate pass.
+# Fixer (Omega subagent command): Watcher handoff on stdin -> Tirion edits the
+# named file in place. Loop commits only after tests pass; Sonar gate is the
+# merge blocker on main.
 set -euo pipefail
 HANDOFF="$(cat)"
 cd "$(dirname "$0")/.."
+FILE="$(printf '%s' "$HANDOFF" | sed -n 's/^file:[[:space:]]*//p' | head -1)"
+FILE="${FILE:-src/sample-debt.js}"
 echo "Fixer received handoff:"
 echo "$HANDOFF"
 echo "--- invoking Tirion ---"
-"$HOME/workspace/tools/night-shift/run-tirion.sh" --prompt \
-  "Apply exactly this one safe tech-debt fix and nothing else. $HANDOFF Edit the file in place, keep behaviour identical, do not commit. Then stop."
+timeout 105 "$HOME/workspace/tools/night-shift/run-tirion.sh" --prompt \
+  "Apply exactly this one safe tech-debt fix and nothing else. $HANDOFF Edit $FILE in place, keep behaviour and exported names identical, do not commit, do not edit tests. Then stop."
 echo "--- diff after Tirion ---"
-git diff -- src/sample-debt.js || true
+git diff -- "$FILE" || true
