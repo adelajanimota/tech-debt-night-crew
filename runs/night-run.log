@@ -526,3 +526,628 @@ Session store: .omega/subagent-sessions.json
  "skipped": []
 }
 reports/morning-report.md written
+[2026-12-16T23:59:48Z] HEARTBEAT crew-loop start pid=9690 max_items=99 sleep_between=2800s
+[2026-12-16T23:59:48Z] RESUME state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03"
+ ],
+ "skipped": []
+}
+[2026-12-16T23:59:48Z] HEARTBEAT alive pid=9690 next=Q04
+[2026-12-16T23:59:48Z] WATCHER start Q04 file=src/strings.js hint=repeated "Hello, " literal can become a constant
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 9665ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 9665ms.
+
+Stdout:
+HANDOFF TO FIXER
+file: src/strings.js
+fix: add `const HELLO_PREFIX = "Hello, ";` above the exports and replace the `"Hello, " +` literals in greeting, farewell, and welcome with `HELLO_PREFIX +`
+reason: deduplicating the repeated literal is a pure refactor with zero behaviour or API change, whereas tightening `== ""` would alter results for values like 0 or false
+risk: low
+
+Subagent session: subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07 (omega subagent replay subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07)
+Session store: .omega/subagent-sessions.json
+[2026-12-16T23:59:59Z] FIXER start Q04
+Status: failed
+Runtime: shell
+Command: ./agents/fixer.sh
+Exit code: 124
+Duration: 106414ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 124 after 106414ms.
+
+Stdout:
+Fixer received handoff:
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 9665ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 9665ms.
+
+Stdout:
+HANDOFF TO FIXER
+file: src/strings.js
+fix: add `const HELLO_PREFIX = "Hello, ";` above the exports and replace the `"Hello, " +` literals in greeting, farewell, and welcome with `HELLO_PREFIX +`
+reason: deduplicating the repeated literal is a pure refactor with zero behaviour or API change, whereas tightening `== ""` would alter results for values like 0 or false
+risk: low
+
+Subagent session: subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07 (omega subagent replay subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07)
+Session store: .omega/subagent-sessions.json
+--- invoking Tirion ---
+
+
+Stderr:
+tirion: session sess_c86ee3ab267064c6
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: read_slice, src/strings.js
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: read_slice
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: glob, test/**
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: read_slice, test/crew.test.js
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+
+warning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state
+tirion: cancelled after 1m 38s, 4 tool calls, 4 files, z-ai/glm-5.3:free, 44,204 input and 742 output tokens, $0.00, session sess_c86ee3ab267064c6
+error: interrupted by termination signal (SIGTERM)
+  next: continue it in the session with `tirion --resume sess_c86ee3ab267064c6`
+
+Subagent session: subagent_session_52de536e-0a53-4735-869a-2245253dd4ad (omega subagent replay subagent_session_52de536e-0a53-4735-869a-2245253dd4ad)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:01:47Z] RETRY Q04 no edit on first Fixer pass (Omega 120s cap), trying once more
+Status: failed
+Runtime: shell
+Command: ./agents/fixer.sh
+Exit code: 124
+Duration: 106122ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 124 after 106122ms.
+
+Stdout:
+Fixer received handoff:
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 9665ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 9665ms.
+
+Stdout:
+HANDOFF TO FIXER
+file: src/strings.js
+fix: add `const HELLO_PREFIX = "Hello, ";` above the exports and replace the `"Hello, " +` literals in greeting, farewell, and welcome with `HELLO_PREFIX +`
+reason: deduplicating the repeated literal is a pure refactor with zero behaviour or API change, whereas tightening `== ""` would alter results for values like 0 or false
+risk: low
+
+Subagent session: subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07 (omega subagent replay subagent_session_d7f96b29-51cb-407f-b29b-3be132054d07)
+Session store: .omega/subagent-sessions.json
+--- invoking Tirion ---
+Done. Applied the watcher's fix to `src/strings.js` exactly and nothing else:
+
+- Added `const HELLO_PREFIX = "Hello, ";` above the exports (module-private, not exported, so exported names are unchanged).
+- Replaced the `"Hello, " +` literals in `greeting`, `farewell`, and `welcome` with `HELLO_PREFIX +` (3 occurrences).
+- Left `isBlank`'s `== ""` untouched, per the handoff's reasoning.
+
+Verification: `npm test` (`node --test`) passes 6/6, including the `strings` suite. No commit made, no test files edited.
+
+
+Stderr:
+tirion: session sess_70c0615b0b97cc57
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: read_slice, src/strings.js
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: apply_patch, src/strings.js
+tool: shell, npm test
+tool: read_slice, package.json
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+
+warning: terminated; stopping after the current step, and retained background work gets one bounded grace to stop its own child processes; send the signal again to exit now, keeping only the last committed session state
+tirion: completed in 1m 43s, 4 tool calls, 2 files, z-ai/glm-5.3:free, 34,505 input and 2,802 output tokens, $0.00, session sess_70c0615b0b97cc57
+
+Subagent session: subagent_session_6fb88e5d-a6ec-4048-ba5d-9d8b3c9d7d1d (omega subagent replay subagent_session_6fb88e5d-a6ec-4048-ba5d-9d8b3c9d7d1d)
+Session store: .omega/subagent-sessions.json
+✔ pricing (1.164329ms)
+✔ dates (0.230366ms)
+✔ strings (0.295173ms)
+✔ inventory (0.231397ms)
+✔ validate (0.182254ms)
+✔ sample-debt (0.17937ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 191.663477
+[2026-12-17T00:03:34Z] COMMIT Q04 tests green dd5be5d
+[2026-12-17T00:03:35Z] HEARTBEAT item Q04 finished, sleeping 2800s
+[2026-12-17T00:50:15Z] HEARTBEAT alive pid=9690 next=Q05
+[2026-12-17T00:50:15Z] WATCHER start Q05 file=src/inventory.js hint=unused variable warehouse and var declarations
+Status: timed_out
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 120214ms
+Trace events: 5
+
+Summary: Subagent cli_shell timed out after 120000ms.
+Subagent session: subagent_session_cb47111a-4602-4199-aa81-c077f736745d (omega subagent replay subagent_session_cb47111a-4602-4199-aa81-c077f736745d)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:52:17Z] RETRY Q05 Watcher output invalid (likely Omega 120s cap), trying once more
+Status: timed_out
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 120127ms
+Trace events: 5
+
+Summary: Subagent cli_shell timed out after 120000ms.
+Subagent session: subagent_session_0a38b7fc-25a1-4746-9012-18e616483237 (omega subagent replay subagent_session_0a38b7fc-25a1-4746-9012-18e616483237)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:54:18Z] SKIP Q05 reason: Watcher timed out twice, item left for next night
+[2026-12-17T00:54:19Z] HEARTBEAT alive pid=9690 next=Q06
+[2026-12-17T00:54:19Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+Status: failed
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 51939ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 1 after 51939ms.
+
+Stderr:
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 502: Bad Gateway
+
+Subagent session: subagent_session_386797a9-1b7a-42b2-b3fb-e0ffbae6127c (omega subagent replay subagent_session_386797a9-1b7a-42b2-b3fb-e0ffbae6127c)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:55:12Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 48289ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 48289ms.
+
+Stdout:
+Let me analyze this task. I'm Watcher, a tech-debt triage agent. I need to pick the single safest small fix for queue item Q06 in src/validate.js.
+
+The file contains:
+1. `var ok = ...` in isValidAge — var to let is safe, but let me check all options.
+2. `role == "admin"` in isAdmin — loose equality with string literal. `role == "admin"` could be changed to `role === "admin"`. But wait — this changes behavior if role is a non-string value that coerces to "admin", e.g., an object with valueOf/toString returning "admin", or a String object. In practice, role is likely a string, so `===` is safe for typical inputs. But strictly speaking, `==` with a string literal coerces the operand: e.g., `role = new String("admin")` would be `==` true but `===` false. That's an edge case.
+
+3. `isMember`: `role == "member" || role == "admin"` — similar, two loose equalities.
+
+The task says pick the single safest small fix — one line. The format allows only one precise fix line.
+
+Options:
+- Change `var ok` to `let ok` — purely syntactic, zero behavior change. Extremely safe.
+- Change `role == "admin"` to `role === "admin"` — behavior change possible with object coercion edge cases (String object, or object with toString). If role is always a primitive string, no change. But "never change behavior" is a hard requirement. `==` vs `===` with a string literal on one side: the only difference is when role is an object whose coercion yields "admin". So behavior could change in that exotic case.
+
+Hmm, but the hint says "loose equality role == can become ===". So the intended fix is the loose equality. But which one? isAdmin has one, isMember has two. "Single safest small fix" — one line.
+
+Actually, the safest fix overall is `var` → `let`, which has zero behavior impact. But the hint points toward `==` → `===`.
+
+Wait — the hint says "loose equality role == can become ===". This is the queue hint. The hint suggests the fix direction. But I should verify safety.
+
+The note says: `== null` is intentional and must not become `=== null`. Here there's no `== null`, so that's not applicable.
+
+For `role == "admin"` → `role === "admin"`: Is this safe? The behavior difference occurs only when `role` is a non-string primitive that coerces to "admin" (impossible — numbers, booleans don't coerce to "admin" under abstract equality... actually wait, `==` between different types: if role is a number and the other side is "admin", the number is converted to string and compared — "5" == "admin" is false. No number equals "admin". Symbol throws? Actually Symbol == string throws TypeError? No wait, `Symbol() == "admin"` — loose equality with symbol and string: ToPrimitive on symbol with hint... actually loose equality between a Symbol and a string throws TypeError? Let me recall: `Symbol('x') == 'Symbol(x)'` throws TypeError? Yes, abstract equality comparison: if Type(x) is Symbol and Type(y) is String, throw TypeError. Hmm, actually that rule exists for ToPrimitive on symbols... Let me think. ES spec: if x is Object and y is String, ToPrimitive(x) with hint number, then compare. Symbol wrapper object... Symbols are primitives. `Symbol() == 'x'` — the rule: "If Type(x) is either String or Number and Type(y) is Object, return the result of comparison x == ToPrimitive(y)." For Symbol primitive vs String: there's a rule that returns false for symbol vs anything except symbol? Yes: "If Type(x) is Symbol, return false" when types differ... Actually the spec: "If Type(x) is Symbol and Type(y) is not Symbol... " hmm. The 9.1.3 Abstract Equality: pairs... there's "Return true if x and y are the same Object" etc. For Symbol: "If Type(x) is Symbol and Type(y) is Symbol..." Actually there's a step: "If Type(x) is BigInt and Type(y) is String..." and "If Type(x) is Number..." The generic fallback: "Return false." So Symbol == "admin" is false, not a throw (only `Object(Symbol) == 'string'`... ToPrimitive of symbol wrapper returns the symbol, then symbol vs string → false). OK, so no beh...
+Subagent session: subagent_session_d452b7a6-7223-46d5-931a-4746b40a730c (omega subagent replay subagent_session_d452b7a6-7223-46d5-931a-4746b40a730c)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:56:02Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-17T00:56:02Z] HEARTBEAT alive pid=9690 next=Q07
+[2026-12-17T00:56:02Z] WATCHER start Q07 file=src/pricing.js hint=repeated "NGN" literal can become a constant
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 21260ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 21260ms.
+
+Stdout:
+Let me analyze this task. I'm Watcher, a tech-debt triage agent. I need to look at queue item Q07 with a hint that the repeated "NGN" literal can become a constant.
+
+The file src/pricing.js has:
+- `discountRate(tier)` - no NGN literal
+- `totalWithTax(amount)` - no NGN literal
+- `currencyLabel()` - returns "NGN"
+- `priceLabel(amount)` - returns "NGN " + amount.toFixed(2)
+- `taxLabel(amount)` - returns "NGN " + (amount * 0.075).toFixed(2)
+
+The repeated "NGN" literal appears 3 times (once as exact "NGN", twice as "NGN " with a space). The hint says to make it a constant.
+
+The safest small fix: extract "NGN" into a module-level constant, e.g., `const CURRENCY = "NGN";` and use it in the three functions. But note that `priceLabel` and `taxLabel` use "NGN " with a trailing space, so the constant would need to be used as `CURRENCY + " " + ...` or we define the constant as "NGN" and use template/concatenation.
+
+Behavior must be preserved exactly:
+- `currencyLabel()` returns "NGN" — with constant: `return CURRENCY;` ✓
+- `priceLabel(amount)` returns "NGN " + ... — with constant: `return CURRENCY + " " + amount.toFixed(2);` ✓ (same string)
+- `taxLabel(amount)` returns "NGN " + ... — with constant: `return CURRENCY + " " + (amount * 0.075).toFixed(2);` ✓
+
+That preserves behavior exactly.
+
+Constraints:
+- Never change exported names or behavior — the fix keeps all exports the same and the returned strings identical.
+- == null note: there's no `== null` in this file anyway, so that constraint doesn't apply here. That note seems to be a general guard for other files.
+- The header comment mentions "Known safe debt: var, loose equality, repeated literal" — but there's no `var` or loose equality in this file. The comment says those are known safe debt... hmm, interesting. The comment claims var, loose equality, repeated literal are known safe debt. But the actual file doesn't have var or loose equality visible. Regardless, the hint points to the repeated literal, so that's the fix to make.
+
+Wait — should I also consider the repeated 0.075 tax rate literal? It appears twice: in `totalWithTax` and `taxLabel`. The hint specifically says "NGN" literal, so I should stick to the hinted fix. "Pick the single safest small fix for this queue item only." The hint is Q07 = repeated "NGN" literal → constant.
+
+So my response:
+
+HANDOFF TO FIXER
+file: src/pricing.js
+fix: <one precise line>
+reason: <one line>
+risk: low
+
+The fix line needs to be one precise line. Something like:
+`fix: Add "const CURRENCY = "NGN";" at top and replace the three "NGN" literals in currencyLabel/priceLabel/taxLabel with it (priceLabel/taxLabel use CURRENCY + " ").`
+
+That's a bit long but precise. Let me think about how to phrase it in one line.
+
+Maybe: `fix: Add module-level "const CURRENCY = \"NGN\";" and use it in currencyLabel (return CURRENCY), priceLabel and taxLabel (CURRENCY + " " + ...).`
+
+Reason: `Replaces a repeated magic string with a named constant; identical output strings, no export or behavior change.`
+
+Risk: low.
+
+Format must be exact:
+```
+HANDOFF TO FIXER
+file: src/pricing.js
+fix: <one precise line>
+reason: <one line>
+risk: low
+```
+
+So I need to output exactly that format with my fix and reason filled in. No extra text? The instructions say "Otherwise reply in exactly this format" — so the reply should be exactly that format. I should not add extra commentary.
+
+Let me craft the fix line carefully to be precise and implementable:
+
+"fix: Add `const CURRENCY = "NGN";` at module top; use it in currencyLabel (`return CURRENCY;`) and in priceLabel/taxLabel (`return CURRENCY + " " + ...;`) so output strings are unchanged."
+
+Hmm, one line. Let me make it a single line:
+
+`fix: add a module-level const CURRENCY = "NGN"; and reference it in currencyLabel, priceLabel, and taxLabel (CURRENCY + " " + ...), keeping output strings byte-identical`
+
+That's one precise line. Good.
+
+Reason: `Replaces the repeated "NGN" magic string with a named constant with zero behavioral impact; expo...
+Subagent session: subagent_session_e1dcdda7-40c5-4b5b-b6b8-6746b620a7b0 (omega subagent replay subagent_session_e1dcdda7-40c5-4b5b-b6b8-6746b620a7b0)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T00:56:25Z] FIXER start Q07
+Status: succeeded
+Runtime: shell
+Command: ./agents/fixer.sh
+Exit code: 0
+Duration: 93050ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 93050ms.
+
+Stdout:
+Fixer received handoff:
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 21260ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 21260ms.
+
+Stdout:
+Let me analyze this task. I'm Watcher, a tech-debt triage agent. I need to look at queue item Q07 with a hint that the repeated "NGN" literal can become a constant.
+
+The file src/pricing.js has:
+- `discountRate(tier)` - no NGN literal
+- `totalWithTax(amount)` - no NGN literal
+- `currencyLabel()` - returns "NGN"
+- `priceLabel(amount)` - returns "NGN " + amount.toFixed(2)
+- `taxLabel(amount)` - returns "NGN " + (amount * 0.075).toFixed(2)
+
+The repeated "NGN" literal appears 3 times (once as exact "NGN", twice as "NGN " with a space). The hint says to make it a constant.
+
+The safest small fix: extract "NGN" into a module-level constant, e.g., `const CURRENCY = "NGN";` and use it in the three functions. But note that `priceLabel` and `taxLabel` use "NGN " with a trailing space, so the constant would need to be used as `CURRENCY + " " + ...` or we define the constant as "NGN" and use template/concatenation.
+
+Behavior must be preserved exactly:
+- `currencyLabel()` returns "NGN" — with constant: `return CURRENCY;` ✓
+- `priceLabel(amount)` returns "NGN " + ... — with constant: `return CURRENCY + " " + amount.toFixed(2);` ✓ (same string)
+- `taxLabel(amount)` returns "NGN " + ... — with constant: `return CURRENCY + " " + (amount * 0.075).toFixed(2);` ✓
+
+That preserves behavior exactly.
+
+Constraints:
+- Never change exported names or behavior — the fix keeps all exports the same and the returned strings identical.
+- == null note: there's no `== null` in this file anyway, so that constraint doesn't apply here. That note seems to be a general guard for other files.
+- The header comment mentions "Known safe debt: var, loose equality, repeated literal" — but there's no `var` or loose equality in this file. The comment says those are known safe debt... hmm, interesting. The comment claims var, loose equality, repeated literal are known safe debt. But the actual file doesn't have var or loose equality visible. Regardless, the hint points to the repeated literal, so that's the fix to make.
+
+Wait — should I also consider the repeated 0.075 tax rate literal? It appears twice: in `totalWithTax` and `taxLabel`. The hint specifically says "NGN" literal, so I should stick to the hinted fix. "Pick the single safest small fix for this queue item only." The hint is Q07 = repeated "NGN" literal → constant.
+
+So my response:
+
+HANDOFF TO FIXER
+file: src/pricing.js
+fix: <one precise line>
+reason: <one line>
+risk: low
+
+The fix line needs to be one precise line. Something like:
+`fix: Add "const CURRENCY = "NGN";" at top and replace the three "NGN" literals in currencyLabel/priceLabel/taxLabel with it (priceLabel/taxLabel use CURRENCY + " ").`
+
+That's a bit long but precise. Let me think about how to phrase it in one line.
+
+Maybe: `fix: Add module-level "const CURRENCY = \"NGN\";" and use it in currencyLabel (return CURRENCY), priceLabel and taxLabel (CURRENCY + " " + ...).`
+
+Reason: `Replaces a repeated magic string with a named constant; identical output strings, no export or behavior change.`
+
+Risk: low.
+
+Format must be exact:
+```
+HANDOFF TO FIXER
+file: src/pricing.js
+fix: <one precise line>
+reason: <one line>
+risk: low
+```
+
+So I need to output exactly that format with my fix and reason filled in. No extra text? The instructions say "Otherwise reply in exactly this format" — so the reply should be exactly that format. I should not add extra commentary.
+
+Let me craft the fix line carefully to be precise and implementable:
+
+"fix: Add `const CURRENCY = "NGN";` at module top; use it in currencyLabel (`return CURRENCY;`) and in priceLabel/taxLabel (`return CURRENCY + " " + ...;`) so output strings are unchanged."
+
+Hmm, one line. Let me make it a single line:
+
+`fix: add a module-level const CURRENCY = "NGN"; and reference it in currencyLabel, priceLabel, and taxLabel (CURR...
+
+Stderr:
+tirion: session sess_9160e1415ed5e870
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: read_slice, src/pricing.js
+tool: read_slice, queue.json
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: glob, test/**
+tool: read_slice, test/crew.test.js
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tool: apply_patch, src/pricing.js
+tool: shell, npm test
+tirion: provider retry 1, rate limited, retrying in 0s, Provider returned error
+tirion: Waiting for the memory pass to end; ctrl+c stops waiting and closes the session
+tirion: completed in 1m 25s, 6 tool calls, 3 files, z-ai/glm-5.3:free, 70,029 input and 2,595 output tokens, $0.00, session sess_9160e1415ed5e870
+
+Subagent session: subagent_session_672a222b-5645-4f3f-b651-3228984e7c39 (omega subagent replay subagent_session_672a222b-5645-4f3f-b651-3228984e7c39)
+Session store: .omega/subagent-sessions.json
+✔ pricing (1.340173ms)
+✔ dates (0.254142ms)
+✔ strings (0.333541ms)
+✔ inventory (0.235114ms)
+✔ validate (0.175324ms)
+✔ sample-debt (0.338088ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 213.260005
+[2026-12-17T00:58:00Z] COMMIT Q07 tests green c8518fe
+[2026-12-17T00:58:00Z] HEARTBEAT item Q07 finished, sleeping 2800s
+[2026-12-17T01:44:40Z] HEARTBEAT alive pid=9690 next=Q08
+[2026-12-17T01:44:40Z] WATCHER start Q08 file=src/validate.js hint=var ok in isValidAge can become const
+Status: failed
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 1747ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 1 after 1747ms.
+
+Stderr:
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+Subagent session: subagent_session_bc5de100-65be-432b-a218-a4a47e5c0ec5 (omega subagent replay subagent_session_bc5de100-65be-432b-a218-a4a47e5c0ec5)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T01:44:44Z] RETRY Q08 Watcher output invalid (likely Omega 120s cap), trying once more
+Status: failed
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 1701ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 1 after 1701ms.
+
+Stderr:
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+Subagent session: subagent_session_beb2d374-26af-4327-aa82-7dab465d4f2b (omega subagent replay subagent_session_beb2d374-26af-4327-aa82-7dab465d4f2b)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T01:44:47Z] SKIP Q08 reason: Watcher timed out twice, item left for next night
+[2026-12-17T01:44:47Z] HEARTBEAT alive pid=9690 next=Q09
+[2026-12-17T01:44:47Z] WATCHER start Q09 file=src/strings.js hint=isBlank: value == "" can become === but == null must stay (covers undefined)
+Status: failed
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 1
+Duration: 1953ms
+Trace events: 5
+
+Summary: Subagent cli_shell exited with code 1 after 1953ms.
+
+Stderr:
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 521, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 630, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 559, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/lib/python3.12/urllib/request.py", line 639, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 429: Too Many Requests
+
+Subagent session: subagent_session_77de2252-ed16-42d9-87f0-5ee8073f7149 (omega subagent replay subagent_session_77de2252-ed16-42d9-87f0-5ee8073f7149)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T01:44:50Z] RETRY Q09 Watcher output invalid (likely Omega 120s cap), trying once more
+Status: succeeded
+Runtime: shell
+Command: ./agents/watcher.sh
+Exit code: 0
+Duration: 22043ms
+Trace events: 5
+
+Summary: Subagent cli_shell succeeded after 22043ms.
+
+Stdout:
+Let me analyze this task carefully.
+
+The file is `src/strings.js`. The queue item is Q09. The hint says: "isBlank: value == "" can become === but == null must stay (covers undefined)".
+
+So the hint is telling me that in the `isBlank` function:
+```js
+export function isBlank(value) {
+  return value == "" || value == null;
+}
+```
+
+The `value == ""` can become `value === ""` safely (strict equality with empty string), but `value == null` must stay because it intentionally covers both `null` and `undefined`.
+
+Let me think about whether `value == ""` → `value === ""` is behavior-preserving.
+
+`value == ""` is true when:
+- value is `""` (empty string)
+- value is `0`? Let's check: `0 == ""` → In loose equality, `""` converts to number `0`, and `0 == 0` is true. So `0 == ""` is `true`.
+- value is `false`? `false == ""` → both convert to numbers: `false` → `0`, `""` → `0`, so `true`.
+- value is `[]`? `[] == ""` → `[]` converts to `""` (via toString), then `"" == ""` is true. Actually, `[] == ""` is `true`.
+- value is `[""]`? Also true.
+- value is `document.all`? Edge case, unlikely.
+- value is `null` or `undefined`? `null == ""` is `false` (null only loosely equals null and undefined). `undefined == ""` is `false`.
+
+So changing `value == ""` to `value === ""` WOULD change behavior for inputs like `0`, `false`, `[]`, `[""]`.
+
+Hmm, so is this truly behavior-preserving? For a function named `isBlank`, if someone calls `isBlank(0)`, currently returns `true` (since `0 == ""` is true). With `===`, `isBlank(0)` would return `false`.
+
+Wait, but also `0 == null` is false. So `isBlank(0)` currently: `0 == ""` is true → returns true. After change: `0 === ""` is false, `0 == null` is false → returns false. Behavior changed.
+
+Similarly `isBlank(false)`: currently true, after change false.
+
+Hmm, so strictly speaking, this is NOT behavior-preserving for falsy non-string values.
+
+But wait — the task says "Never change exported names or behaviour." The hint explicitly says `value == ""` can become `===`. The hint is provided by the system, suggesting that within the context of this codebase, `isBlank` is presumably only called with strings (or null/undefined), so the change is safe in practice.
+
+Hmm, but the Watcher agent should be careful. The instructions say "Pick the single safest small fix for this queue item only. Never change exported names or behaviour."
+
+The hint explicitly says the transformation is safe: "isBlank: value == "" can become === but == null must stay (covers undefined)". So the intended answer is:
+
+HANDOFF TO FIXER
+file: src/strings.js
+fix: In isBlank, change `value == ""` to `value === ""` (leave `value == null` as is)
+reason: Strict equality with the empty string preserves behaviour for string inputs while removing loose-equality debt; `== null` stays to cover null and undefined.
+risk: low
+
+But wait — is it truly behavior preserving? Let me think about whether the Watcher should SKIP because `0 == ""` is true.
+
+The hint is authoritative here — the task provides the hint as guidance from the queue. The hint says this change is acceptable. Also the code comment says "Known safe debt: loose equality". So the file comment itself marks loose equality as known safe debt.
+
+However, technically, `value == ""` → `value === ""` does change behavior for `0`, `false`, `[]`. But in the context of this exercise, the hint explicitly sanctions it. The Watcher's job is triage — pick the safest small fix per the hint.
+
+Actually, let me reconsider. There's another option: the "repeated literal" debt mentioned in the comment — `HELLO_PREFIX` is already extracted, so the repeated literal is handled. Hmm, the comment says "Known safe debt: loose equality, repeated literal." Maybe the repeated literal refers to... `", see you soon."` and `", welcome back."` are different. Actually the HELLO_PREFIX constant already deduplicates "Hello, ". So maybe the repeated literal debt is already resolved, or maybe it refers to something else. Hmm.
+
+Wait, maybe the "...
+Subagent session: subagent_session_619ba70c-ad64-4acd-a916-569c908d47fc (omega subagent replay subagent_session_619ba70c-ad64-4acd-a916-569c908d47fc)
+Session store: .omega/subagent-sessions.json
+[2026-12-17T01:45:13Z] FIXER start Q09

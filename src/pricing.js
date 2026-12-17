@@ -1,4 +1,5 @@
 // Legacy pricing helpers. Known safe debt: var, loose equality, repeated literal.
+const CURRENCY = "NGN";
 export function discountRate(tier) {
   let rate = 0;
   if (tier === "gold") rate = 0.2;
@@ -10,11 +11,11 @@ export function totalWithTax(amount) {
   return amount + tax;
 }
 export function currencyLabel() {
-  return "NGN";
+  return CURRENCY;
 }
 export function priceLabel(amount) {
-  return "NGN " + amount.toFixed(2);
+  return CURRENCY + " " + amount.toFixed(2);
 }
 export function taxLabel(amount) {
-  return "NGN " + (amount * 0.075).toFixed(2);
+  return CURRENCY + " " + (amount * 0.075).toFixed(2);
 }
