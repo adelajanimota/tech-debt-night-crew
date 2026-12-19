@@ -1,7 +1,7 @@
 // Legacy string helpers. Known safe debt: loose equality, repeated literal.
 const HELLO_PREFIX = "Hello, ";
 export function isBlank(value) {
-  return value == "" || value == null;
+  return value === "" || value == null;
 }
 export function slugify(text) {
   return text.trim().toLowerCase().replace(/\s+/g, "-");

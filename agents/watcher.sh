@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 FILE="$(printf '%s' "$TASK" | sed -n 's/^file:[[:space:]]*//p' | head -1)"
 FILE="${FILE:-src/sample-debt.js}"
 python3 - "$TASK" "$FILE" << 'PY'
-import json, sys, urllib.request
+import json, sys, time, urllib.error, urllib.request
 task, path = sys.argv[1], sys.argv[2]
 content = open(path).read()
 prompt = (
@@ -24,10 +24,24 @@ prompt = (
 )
 body = json.dumps({"model": "z-ai/glm-5.3:free",
     "messages": [{"role": "user", "content": prompt}], "max_tokens": 1200}).encode()
-req = urllib.request.Request("http://127.0.0.1:18787/v1/chat/completions",
-    data=body, headers={"Content-Type": "application/json"})
-with urllib.request.urlopen(req, timeout=180) as r:
-    data = json.load(r)
+# Free-model 429s are transient (Q06 skipped 4x on instant retries,
+# 17-19 Dec): back off inside the Omega 120s cap instead of failing fast.
+data = None
+for attempt, wait in enumerate((0, 15, 30)):
+    if wait:
+        time.sleep(wait)
+    req = urllib.request.Request("http://127.0.0.1:18787/v1/chat/completions",
+        data=body, headers={"Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.load(r)
+        break
+    except urllib.error.HTTPError as e:
+        if e.code not in (429, 500, 502, 503) or attempt == 2:
+            raise
+    except urllib.error.URLError:
+        if attempt == 2:
+            raise
 msg = data["choices"][0]["message"]
 print(msg.get("content") or msg.get("reasoning") or "NO OUTPUT")
 PY

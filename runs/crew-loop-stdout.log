@@ -34,3 +34,144 @@
 [2026-12-17T01:44:47Z] WATCHER start Q09 file=src/strings.js hint=isBlank: value == "" can become === but == null must stay (covers undefined)
 [2026-12-17T01:44:50Z] RETRY Q09 Watcher output invalid (likely Omega 120s cap), trying once more
 [2026-12-17T01:45:13Z] FIXER start Q09
+[2026-12-17T06:31:49Z] HEARTBEAT crew-loop start pid=10873 max_items=99 sleep_between=3600s
+[2026-12-17T06:31:49Z] RESUME state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07"
+ ],
+ "skipped": []
+}
+[2026-12-17T06:31:49Z] HEARTBEAT alive pid=10873 next=Q05
+[2026-12-17T06:31:49Z] WATCHER start Q05 file=src/inventory.js hint=unused variable warehouse and var declarations
+[2026-12-17T06:31:51Z] RETRY Q05 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T06:31:53Z] SKIP Q05 reason: Watcher timed out twice, item left for next night
+[2026-12-17T06:31:53Z] HEARTBEAT alive pid=10873 next=Q06
+[2026-12-17T06:31:53Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+[2026-12-17T06:31:55Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T06:31:57Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-17T06:31:57Z] HEARTBEAT alive pid=10873 next=Q08
+[2026-12-17T06:31:57Z] WATCHER start Q08 file=src/validate.js hint=var ok in isValidAge can become const
+[2026-12-17T06:32:00Z] RETRY Q08 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T06:32:04Z] SKIP Q08 reason: Watcher timed out twice, item left for next night
+[2026-12-17T06:32:04Z] HEARTBEAT alive pid=10873 next=Q09
+[2026-12-17T06:32:04Z] WATCHER start Q09 file=src/strings.js hint=isBlank: value == "" can become === but == null must stay (covers undefined)
+[2026-12-17T06:32:06Z] RETRY Q09 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T06:32:08Z] SKIP Q09 reason: Watcher timed out twice, item left for next night
+[2026-12-17T06:32:08Z] HEARTBEAT alive pid=10873 next=Q10
+[2026-12-17T06:32:08Z] WATCHER start Q10 file=src/inventory.js hint=var point in reorderPoint can become const
+[2026-12-17T06:32:10Z] RETRY Q10 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T06:32:13Z] SKIP Q10 reason: Watcher timed out twice, item left for next night
+[2026-12-17T06:32:14Z] QUEUE EMPTY all items done or skipped
+[2026-12-17T06:32:14Z] HEARTBEAT crew-loop stop pid=10873 processed=5 state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07"
+ ],
+ "skipped": [
+  "Q05",
+  "Q06",
+  "Q08",
+  "Q09",
+  "Q10"
+ ]
+}
+[2026-12-17T12:32:32Z] HEARTBEAT crew-loop start pid=1871 max_items=99 sleep_between=3600s
+[2026-12-17T12:32:32Z] RESUME state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07"
+ ],
+ "skipped": []
+}
+[2026-12-17T12:32:32Z] HEARTBEAT alive pid=1871 next=Q05
+[2026-12-17T12:32:32Z] WATCHER start Q05 file=src/inventory.js hint=unused variable warehouse and var declarations
+[2026-12-17T12:32:56Z] FIXER start Q05
+[2026-12-17T12:33:47Z] COMMIT Q05 tests green 16af0c2
+[2026-12-17T12:33:47Z] HEARTBEAT item Q05 finished, sleeping 3600s
+[2026-12-17T13:33:47Z] HEARTBEAT alive pid=1871 next=Q06
+[2026-12-17T13:33:47Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+[2026-12-17T13:34:12Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T13:34:37Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-17T13:34:37Z] HEARTBEAT alive pid=1871 next=Q08
+[2026-12-17T13:34:37Z] WATCHER start Q08 file=src/validate.js hint=var ok in isValidAge can become const
+[2026-12-17T13:34:48Z] FIXER start Q08
+[2026-12-17T21:55:13Z] HEARTBEAT crew-loop start pid=2487 max_items=99 sleep_between=3600s
+[2026-12-17T21:55:13Z] RESUME state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07",
+  "Q05"
+ ],
+ "skipped": []
+}
+[2026-12-17T21:55:13Z] HEARTBEAT alive pid=2487 next=Q06
+[2026-12-17T21:55:13Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+[2026-12-17T21:55:49Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-17T21:56:10Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-17T21:56:11Z] HEARTBEAT alive pid=2487 next=Q08
+[2026-12-17T21:56:11Z] WATCHER start Q08 file=src/validate.js hint=var ok in isValidAge can become const
+[2026-12-17T21:56:38Z] FIXER start Q08
+[2026-12-17T21:58:27Z] COMMIT Q08 tests green 6683a34
+[2026-12-17T21:58:27Z] HEARTBEAT item Q08 finished, sleeping 3600s
+[2026-12-19T07:42:26Z] HEARTBEAT crew-loop start pid=10622 max_items=99 sleep_between=1800s
+[2026-12-19T07:42:26Z] RESUME state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07",
+  "Q05",
+  "Q08"
+ ],
+ "skipped": []
+}
+[2026-12-19T07:42:26Z] HEARTBEAT alive pid=10622 next=Q06
+[2026-12-19T07:42:26Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+[2026-12-19T07:42:30Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-19T07:42:34Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-19T07:42:34Z] HEARTBEAT alive pid=10622 next=Q09
+[2026-12-19T07:42:34Z] WATCHER start Q09 file=src/strings.js hint=isBlank: value == "" can become === but == null must stay (covers undefined)
+[2026-12-19T07:42:52Z] FIXER start Q09
+[2026-12-19T07:44:43Z] RETRY Q09 no edit on first Fixer pass (Omega 120s cap), trying once more
+[2026-12-19T07:46:03Z] COMMIT Q09 tests green 7b98c98
+[2026-12-19T07:46:04Z] HEARTBEAT item Q09 finished, sleeping 1800s
+[2026-12-19T08:16:04Z] HEARTBEAT alive pid=10622 next=Q06
+[2026-12-19T08:16:04Z] WATCHER start Q06 file=src/validate.js hint=loose equality role == can become ===
+[2026-12-19T08:16:55Z] RETRY Q06 Watcher output invalid (likely Omega 120s cap), trying once more
+[2026-12-19T08:17:46Z] SKIP Q06 reason: Watcher timed out twice, item left for next night
+[2026-12-19T08:17:46Z] HEARTBEAT alive pid=10622 next=Q10
+[2026-12-19T08:17:46Z] WATCHER start Q10 file=src/inventory.js hint=var point in reorderPoint can become const
+[2026-12-19T08:17:58Z] FIXER start Q10
+[2026-12-19T08:19:46Z] RETRY Q10 no edit on first Fixer pass (Omega 120s cap), trying once more
+[2026-12-19T08:21:35Z] NO-CHANGE Q10 Tirion made no edit, marking skipped
+[2026-12-19T08:21:35Z] QUEUE EMPTY all items done or skipped
+[2026-12-19T08:21:35Z] HEARTBEAT crew-loop stop pid=10622 processed=4 state: {
+ "done": [
+  "Q01",
+  "Q02",
+  "Q03",
+  "Q04",
+  "Q07",
+  "Q05",
+  "Q08",
+  "Q09"
+ ],
+ "skipped": [
+  "Q06",
+  "Q10"
+ ]
+}

@@ -41,7 +41,7 @@ if not state["done"]:
 out += "\n## Skipped (Watcher judgement, not failures)\n"
 for qid in state["skipped"]:
     it = queue.get(qid, {})
-    reason = next((r.strip() for i, r in skips if i == qid), "see run log")
+    reason = next((r.strip() for i, r in reversed(skips) if i == qid), "see run log")  # latest attempt, not first
     out += f"- {qid} `{it.get('file','')}` - {reason}\n"
 if not state["skipped"]:
     out += "- none\n"
